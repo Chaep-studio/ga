@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="智能AI助手 - 革新您的工作方式">
+    <title>智能AI助手 - 让工作更高效</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.5;
+        }
+
+        header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+
+        .section-description {
+            text-align: center;
+            font-size: 1.2em;
+            color: #718096;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: #f7fafc;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .feature-card p {
+            color: #718096;
+            line-height: 1.8;
+        }
+
+        .use-cases {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .use-cases .section-title {
+            color: white;
+        }
+
+        .use-cases .section-description {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .use-case-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .use-case-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            transition: background 0.3s ease;
+        }
+
+        .use-case-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .use-case-item h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .pricing {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card.featured {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .price-period {
+            font-size: 0.4em;
+            opacity: 0.7;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card.featured .features-list li {
+            border-bottom-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .features-list li::before {
+            content: '✓ ';
+            color: #48bb78;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .pricing-card.featured .features-list li::before {
+            color: #9ae6b4;
+        }
+
+        .select-button {
+            display: inline-block;
+            padding: 12px 35px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .select-button:hover {
+            background: #5568d3;
+        }
+
+        .pricing-card.featured .select-button {
+            background: white;
+            color: #667eea;
+        }
+
+        .pricing-card.featured .select-button:hover {
+            background: #f7fafc;
+        }
+
+        .testimonials {
+            padding: 80px 0;
+            background: #f7fafc;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #4a5568;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .author-info h4 {
+            font-size: 1.1em;
+            color: #2d3748;
+        }
+
+        .author-info p {
+            color: #718096;
+            font-size: 0.9em;
+        }
+
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-section .cta-button {
+            background: white;
+            color: #667eea;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .features-grid,
+            .pricing-cards,
+            .testimonial-grid,
+            .use-case-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🤖 智能AI助手</h1>
+            <p class="subtitle">利用人工智能技术，革新您的工作方式，提升效率10倍</p>
+            <a href="#pricing" class="cta-button">立即开始免费试用</a>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">强大功能</h2>
+            <p class="section-description">集成最先进的人工智能技术，为您提供全方位的智能支持</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>智能对话</h3>
+                    <p>基于大语言模型，能够理解上下文，进行自然流畅的对话，解答各类问题，提供专业建议。</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✍️</div>
+                    <h3>内容创作</h3>
+                    <p>快速生成高质量文章、营销文案、代码、邮件等各类内容，节省80%的创作时间。</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>数据分析</h3>
+                    <p>自动分析复杂数据，生成可视化报告，发现数据背后的洞察，辅助商业决策。</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>多语言支持</h3>
+                    <p>支持100+种语言的实时翻译和内容生成，轻松跨越语言障碍，拓展全球市场。</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>安全可靠</h3>
+                    <p>企业级安全保障，数据加密传输存储，符合GDPR、SOC2等国际安全标准。</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>快速响应</h3>
+                    <p>毫秒级响应速度，支持高并发请求，提供流畅无阻的使用体验。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="use-cases">
+        <div class="container">
+            <h2 class="section-title">应用场景</h2>
+            <p class="section-description">适用于各行各业，满足不同场景的智能化需求</p>
+            
+            <div class="use-case-list">
+                <div class="use-case-item">
+                    <h3>💼 企业办公</h3>
+                    <p>自动化文档处理、会议纪要生成、邮件撰写，提升办公效率。</p>
+                </div>
+
+                <div class="use-case-item">
+                    <h3>📱 营销推广</h3>
+                    <p>智能生成广告文案、社交媒体内容、SEO优化建议。</p>
+                </div>
+
+                <div class="use-case-item">
+                    <h3>🎓 教育培训</h3>
+                    <p>个性化学习辅导、课程内容生成、作业批改助手。</p>
+                </div>
+
+                <div class="use-case-item">
+                    <h3>💻 软件开发</h3>
+                    <p>代码生成、bug修复、技术文档编写、代码审查。</p>
+                </div>
+
+                <div class="use-case-item">
+                    <h3>🛍️ 电商运营</h3>
+                    <p>产品描述生成、客服自动回复、用户行为分析。</p>
+                </div>
+
+                <div class="use-case-item">
+                    <h3>🎨 创意设计</h3>
+                    <p>创意灵感激发、文案策划、品牌故事撰写。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">定价方案</h2>
+            <p class="section-description">灵活的定价选项，适合个人用户到大型企业</p>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>免费版</h3>
+                    <div class="price">¥0<span class="price-period">/月</span></div>
+                    <ul class="features-list">
+                        <li>每月1000次请求</li>
+                        <li>基础AI模型</li>
+                        <li>社区支持</li>
+                        <li>基础功能使用</li>
+                    </ul>
+                    <a href="#" class="select-button">立即使用</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <h3>专业版</h3>
+                    <div class="price">¥199<span class="price-period">/月</span></div>
+                    <ul class="features-list">
+                        <li>每月50000次请求</li>
+                        <li>高级AI模型</li>
+                        <li>优先技术支持</li>
+                        <li>API访问权限</li>
+                        <li>数据分析报告</li>
+                        <li>团队协作功能</li>
+                    </ul>
+                    <a href="#" class="select-button">开始试用</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>企业版</h3>
+                    <div class="price">定制<span class="price-period">价格</span></div>
+                    <ul class="features-list">
+                        <li>无限请求次数</li>
+                        <li>定制AI模型</li>
+                        <li>专属客户经理</li>
+                        <li>私有化部署</li>
+                        <li>SLA服务保障</li>
+                        <li>定制化开发</li>
+                    </ul>
+                    <a href="#" class="select-button">联系销售</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">用户评价</h2>
+            <p class="section-description">看看他们如何使用我们的AI产品提升工作效率</p>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"这款AI助手彻底改变了我们团队的工作方式，文档撰写效率提升了5倍，质量也更高了。强烈推荐！"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">张</div>
+                        <div class="author-info">
+                            <h4>张伟</h4>
+                            <p>产品经理 - 某互联网公司</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"作为开发者，这个AI工具帮我节省了大量编写重复代码的时间，让我能专注于解决更有挑战性的问题。"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">李</div>
+                        <div class="author-info">
+                            <h4>李娜</h4>
+                            <p>高级工程师 - 科技创业公司</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"多语言支持功能非常强大，帮助我们快速拓展了国际市场。客服响应也很及时，体验很棒！"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">王</div>
+                        <div class="author-info">
+                            <h4>王明</h4>
+                            <p>运营总监 - 跨境电商公司</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>准备好开始了吗？</h2>
+            <p>立即注册，体验人工智能带来的效率革命</p>
+            <a href="#" class="cta-button">免费试用30天</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 智能AI助手. 保留所有权利.</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">联系我们: contact@ai-assistant.com | 服务热线: 400-888-8888</p>
+        </div>
+    </footer>
+</body>
+</html>
